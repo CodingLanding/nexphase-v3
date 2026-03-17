@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ─── Tailwind v4 Theme ─── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts */
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-body: var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+
+  /* Backgrounds (cool blue-black progression) */
+  --color-void: #060A13;
+  --color-abyss: #0B1221;
+  --color-depths: #111B30;
+  --color-meridian: #1A2744;
+  --color-drift: #2A3A5C;
+
+  /* Text (warm progression) */
+  --color-cloud: #7C899E;
+  --color-silver: #A8B2C1;
+  --color-pearl: #F0EBE3;
+  --color-pure: #FFFFFF;
+
+  /* Accent spectrum */
+  --color-cyan: #22D3EE;
+  --color-cyan-bright: #67E8F9;
+  --color-cyan-dim: rgba(34, 211, 238, 0.08);
+  --color-cyan-glow: rgba(34, 211, 238, 0.15);
+
+  --color-blue: #60A5FA;
+  --color-blue-dim: rgba(96, 165, 250, 0.08);
+
+  --color-violet: #A78BFA;
+  --color-violet-dim: rgba(167, 139, 250, 0.06);
+
+  /* Utility */
+  --color-signal: #F87171;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base Resets ─── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* scroll-behavior set via data-scroll-behavior attribute on <html> for Next.js compat */
+}
+
+html[data-scroll-behavior="smooth"] {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-void);
+  color: var(--color-pearl);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(34, 211, 238, 0.25);
+  color: var(--color-pure);
+}
+
+/* ─── Focus Rings ─── */
+:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.5);
+  outline-offset: 2px;
+}
+
+/* ─── Skip to Content ─── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 100;
+  padding: 8px 16px;
+  background: var(--color-cyan);
+  color: var(--color-void);
+  font-weight: 600;
+  border-radius: 8px;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ─── Keyframes: Particle Drift ─── */
+@keyframes particle-drift-1 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(14px, -20px); }
+  50% { transform: translate(-10px, -32px); }
+  75% { transform: translate(18px, -14px); }
+}
+
+@keyframes particle-drift-2 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-18px, 12px); }
+  50% { transform: translate(22px, -18px); }
+  75% { transform: translate(-12px, 22px); }
+}
+
+@keyframes particle-drift-3 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(20px, 14px); }
+  66% { transform: translate(-14px, -22px); }
+}
+
+@keyframes particle-drift-4 {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-22px, -12px); }
+  40% { transform: translate(12px, 28px); }
+  60% { transform: translate(28px, -18px); }
+  80% { transform: translate(-16px, 12px); }
+}
+
+@keyframes particle-drift-5 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(18px, -28px); }
+}
+
+/* ─── Keyframes: Aurora Blob Movement ─── */
+@keyframes aurora-drift-1 {
+  0%, 100% { transform: translate(-50%, -50%) translate(0, 0) scale(1); }
+  33% { transform: translate(-50%, -50%) translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-50%, -50%) translate(-20px, 15px) scale(0.95); }
+}
+
+@keyframes aurora-drift-2 {
+  0%, 100% { transform: translate(-50%, -50%) translate(0, 0) scale(1); }
+  25% { transform: translate(-50%, -50%) translate(-25px, 25px) scale(1.1); }
+  75% { transform: translate(-50%, -50%) translate(20px, -30px) scale(0.9); }
+}
+
+@keyframes aurora-drift-3 {
+  0%, 100% { transform: translate(-50%, -50%) translate(0, 0) scale(1); }
+  50% { transform: translate(-50%, -50%) translate(35px, 20px) scale(1.08); }
+}
+
+/* ─── Keyframes: Holographic Border Shift ─── */
+@keyframes holoShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─── Keyframes: Map Marker Pulse ─── */
+@keyframes marker-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+}
+
+/* ─── Keyframes: Scroll Indicator Pulse ─── */
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Hide decorative animated elements */
+  [aria-hidden="true"] {
+    animation: none !important;
+  }
 }
